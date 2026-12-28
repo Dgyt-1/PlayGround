@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101a27">
+  <title>Hill Havoc — Boulder Bash</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Hill Havoc home"><span class="brand-mark">✦</span><span>HILL<span class="brand-light">HAVOC</span></span></a>
+      <div class="season-tag"><span class="live-dot"></span> BOULDER BASH <span class="tag-divider">/</span> VOL. 01</div>
+      <button id="soundBtn" class="icon-button" aria-label="Toggle sound" title="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+
+    <section class="game-layout" aria-label="Hill Havoc game">
+      <section class="play-area">
+        <div class="stage-topline">
+          <div class="level-label"><span class="tiny-label">STAGE</span><strong id="level">01</strong><span class="stage-name" id="stageName">THE STARTER SLOPE</span></div>
+          <div class="score-label"><span class="tiny-label">TOTAL CRUSHED</span><strong id="score">0000</strong><span class="score-icon">✦</span></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="game" width="1000" height="600" aria-label="A boulder rolling down a hill toward a stack of breakable objects"></canvas>
+          <div class="toast" id="toast" aria-live="polite"></div>
+          <div class="center-prompt" id="centerPrompt"><span class="prompt-kicker">READY WHEN YOU ARE</span><strong>HOLD TO<br>CHARGE</strong><span class="prompt-arrow">↓</span></div>
+          <div class="stage-stamp" id="stageStamp">STAGE 01<br><span>THE STARTER SLOPE</span></div>
+          <button id="soundFloating" class="sound-floating" aria-label="Toggle sound">♫</button>
+        </div>
+        <div class="stage-footer"><span><i class="keycap">A</i><i class="keycap">D</i> AIM</span><span class="footer-dot">•</span><span><i class="keycap">SPACE</i> HOLD &amp; RELEASE</span><span class="footer-right" id="bestLabel">BEST&nbsp; 0000</span></div>
+      </section>
+
+      <aside class="control-panel">
+        <div class="panel-kicker"><span class="panel-line"></span> YOUR MOVE</div>
+        <h1>Find your<br><em>momentum.</em></h1>
+        <p class="panel-copy">Charge the boulder, pick your moment, and send that stack flying.</p>
+
+        <div class="aim-card">
+          <div class="aim-head"><span class="tiny-label">AIM LANE</span><span id="aimName">CENTER</span></div>
+          <div class="aim-control">
+            <button class="aim-button" id="aimLeft" aria-label="Aim left">←</button>
+            <div class="aim-track" aria-label="Aim position"><span class="aim-tick"></span><span class="aim-tick"></span><span class="aim-tick"></span><span id="aimCursor"></span></div>
+            <button class="aim-button" id="aimRight" aria-label="Aim right">→</button>
+          </div>
+          <div class="aim-hint">A / D OR ARROWS TO AIM</div>
+        </div>
+
+        <div class="meter-block">
+          <div class="meter-title"><span>POWER</span><strong id="powerText">0%</strong></div>
+          <div class="meter power-meter"><span class="power-fill" id="powerFill"></span><span class="power-shine"></span></div>
+        </div>
+        <div class="meter-block accuracy-block">
+          <div class="meter-title"><span>ACCURACY</span><strong id="accuracyText">WAIT FOR THE GREEN</strong></div>
+          <div class="meter accuracy-meter" id="accuracyMeter"><span class="danger-zone"></span><span class="sweet-zone"></span><span class="needle" id="needle"></span></div>
+          <div class="meter-ends"><span>EARLY</span><span>PERFECT</span><span>LATE</span></div>
+        </div>
+
+        <button id="launchBtn" class="launch-button"><span class="button-overline">PRESS + HOLD</span><span class="launch-main"><span class="launch-icon">⤵</span> ROLL IT!</span><span class="button-shine"></span></button>
+        <div class="tipline"><span class="tip-icon">✦</span><span id="tipText">Release when the needle hits the green.</span></div>
+      </aside>
+    </section>
+    <footer class="site-footer"><span>GOOD THINGS COME TO THOSE WHO ROLL.</span><span>NO BOULDERS WERE HARMED IN THE MAKING OF THIS GAME <b>♥</b></span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
