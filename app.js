@@ -2,7 +2,7 @@
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
   const $ = (id) => document.getElementById(id);
-  const ui = { level:$('level'), score:$('score'), stageName:$('stageName'), stamp:$('stageStamp'), best:$('bestLabel'), power:$('powerText'), fill:$('powerFill'), accuracy:$('accuracyText'), needle:$('needle'), aimName:$('aimName'), aimCursor:$('aimCursor'), launch:$('launchBtn'), prompt:$('centerPrompt'), toast:$('toast'), tip:$('tipText') };
+  const ui = { level:$('level'), score:$('score'), stamp:$('stageStamp'), best:$('bestLabel'), power:$('powerText'), fill:$('powerFill'), accuracy:$('accuracyText'), needle:$('needle'), aimName:$('aimName'), aimCursor:$('aimCursor'), launch:$('launchBtn'), prompt:$('centerPrompt'), toast:$('toast'), tip:$('tipText') };
   const W=1000,H=600, startX=128, laneNames=['HIGH','CENTER','LOW'];
   let level=1, score=0, best=Number(localStorage.getItem('hillHavocBest')||0), lane=0, charging=false, chargeStart=0, charge=0, shot=null, targets=[], debris=[], particles=[], last=performance.now(), toastTimer=0, transitionTimer=0, sound=true, audio=null;
   let needlePos=0.5, shotAccuracy=1, stageComplete=false;
@@ -26,7 +26,7 @@
     }
     ui.level.textContent=String(level).padStart(2,'0');
     const names=['THE STARTER SLOPE','CITRUS CLIFF','TIN CAN RIDGE','THE BIG DROP','CRATE EXPECTATIONS'];
-    const name=names[(level-1)%names.length]; ui.stageName.textContent=name; ui.stamp.innerHTML=`STAGE ${String(level).padStart(2,'0')}<br><span>${name}</span>`;
+    const name=names[(level-1)%names.length]; ui.stamp.innerHTML=`STAGE ${String(level).padStart(2,'0')}<br><span>${name}</span>`;
     ui.prompt.classList.remove('hidden');
   }
   function updateScore(){ui.score.textContent=String(score).padStart(4,'0');ui.best.innerHTML=`BEST&nbsp; ${String(best).padStart(4,'0')}`}
@@ -54,6 +54,7 @@
   }
   function drawCloud(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#f6f5e5';ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(0,10,20,0,Math.PI*2);ctx.arc(23,0,27,0,Math.PI*2);ctx.arc(52,12,19,0,Math.PI*2);ctx.arc(27,17,25,0,Math.PI*2);ctx.fill();ctx.restore()}
   function drawTarget(t){ctx.save();ctx.translate(t.x,t.y);ctx.rotate(t.angle);const col=palette[t.type%palette.length];
+    ctx.fillStyle='#263c3838';roundRect(ctx,-t.w/2+5,-t.h/2+8,t.w,t.h,6);ctx.fill();
     ctx.fillStyle='#43554630';ctx.beginPath();ctx.ellipse(4,t.h*.48,t.w*.52,6,0,0,Math.PI*2);ctx.fill();
     if(t.type===1){ // bright tin can
       roundRect(ctx,-t.w/2,-t.h/2,t.w,t.h,7);ctx.fillStyle=col;ctx.fill();ctx.fillStyle='#ffffff65';roundRect(ctx,-t.w/2+4,-t.h/2+3,4,t.h-6,3);ctx.fill();ctx.fillStyle='#d9f1df';ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.fill();ctx.fillStyle=col;ctx.font='bold 8px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('POP',0,1);ctx.fillStyle='#d7e1d4';ctx.fillRect(-t.w/2+2,-t.h/2+2,t.w-4,2);ctx.fillRect(-t.w/2+2,t.h/2-4,t.w-4,2);
@@ -97,7 +98,7 @@
   $('aimLeft').addEventListener('click',()=>aim(-1));$('aimRight').addEventListener('click',()=>aim(1));
   window.addEventListener('keydown',e=>{if(['Space','ArrowLeft','ArrowRight','KeyA','KeyD'].includes(e.code))e.preventDefault();if(e.repeat)return;if(e.code==='Space')beginCharge(e);if(e.code==='ArrowLeft'||e.code==='KeyA')aim(-1);if(e.code==='ArrowRight'||e.code==='KeyD')aim(1)});
   window.addEventListener('keyup',e=>{if(e.code==='Space')releaseCharge(e)});
-  function toggleSound(){sound=!sound;document.querySelectorAll('#soundBtn,#soundFloating').forEach(b=>{b.innerHTML=b.id==='soundBtn'?`♫ <span>SOUND ${sound?'ON':'OFF'}</span>`:sound?'♫':'×';b.setAttribute('aria-label',`Turn sound ${sound?'off':'on'}`)})}
+  function toggleSound(){sound=!sound;document.querySelectorAll('#soundBtn,#soundFloating').forEach(b=>{b.textContent=sound?'♫':'×';b.setAttribute('aria-label',`Turn sound ${sound?'off':'on'}`)})}
   $('soundBtn').addEventListener('click',toggleSound);$('soundFloating').addEventListener('click',toggleSound);
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&charging)releaseCharge()});
   buildTargets();updateScore();requestAnimationFrame(frame);
