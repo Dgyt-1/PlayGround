@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f8f3e8">
+    <title>Patty Stack — Flip it. Stack it.</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Patty Stack home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>GRIDDLE<span class="brand-dot">.</span></span>
+        </a>
+        <div class="top-note"><span class="live-dot"></span> SHORT ORDER, BIG STACKS</div>
+        <button class="sound-button" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound"><span class="sound-icon">♫</span><span class="sound-label">SOUND ON</span></button>
+      </header>
+
+      <section class="intro" aria-labelledby="game-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span>✳</span> THE LUNCH RUSH CHALLENGE</p>
+          <h1 id="game-title">Patty <em>Stack.</em></h1>
+          <p class="intro-subtitle">One flip. One patty. One taller burger.<br class="mobile-break"> How high can you stack it?</p>
+        </div>
+        <div class="best-card"><span class="best-icon">♛</span><span class="best-label">PERSONAL BEST</span><strong id="best-score">00</strong></div>
+      </section>
+
+      <section class="game-card" aria-label="Patty Stack game">
+        <div class="game-topline">
+          <div class="score-block"><span class="stat-label">YOUR STACK</span><div class="score-value"><span id="score">00</span><span class="score-unit">PATTIES</span></div></div>
+          <div class="run-status"><span class="status-pip"></span><span id="status-text">GRIDDLE'S HOT</span></div>
+          <div class="lives-block"><span class="stat-label">SLIPS LEFT</span><div id="lives" class="lives" aria-label="3 slips left"><span>✦</span><span>✦</span><span>✦</span></div></div>
+        </div>
+
+        <div class="scene-wrap">
+          <canvas id="game" width="1000" height="570" aria-label="Game area. Aim with your mouse or arrow keys, then flip the patty with click, space, or the flip button."></canvas>
+          <div class="scene-hint" id="scene-hint"><span class="hint-icon">↔</span> AIM YOUR FLIP <span class="hint-divider">·</span> LAND ON THE STACK</div>
+          <div class="toast" id="toast" aria-live="polite"></div>
+          <div class="game-over" id="game-over" hidden>
+            <span class="over-stamp">ORDER UP!</span>
+            <h2>What a stack.</h2>
+            <p>You flipped <strong id="final-score">0</strong> perfect patties.</p>
+            <button class="again-button" id="again-button">RUN IT BACK <span>↗</span></button>
+          </div>
+        </div>
+
+        <div class="game-controls">
+          <div class="control-tip"><span class="keycap">←</span><span class="keycap">→</span><span>to aim</span><span class="tip-separator">/</span><span class="keycap space-key">SPACE</span><span>to flip</span></div>
+          <button class="flip-button" id="flip-button"><span class="flip-spark">✦</span><span id="flip-label">FLIP THAT PATTY</span><span class="flip-arrow">↗</span></button>
+          <div class="control-note"><span class="mouse-icon">⌖</span> CLICK TO AIM <span class="tip-separator">·</span> CLICK AGAIN TO FLIP</div>
+        </div>
+      </section>
+
+      <footer class="page-footer"><span>MADE FRESH, STACKED WITH LOVE</span><span class="footer-doodle">✳</span><span>NO PICKLES WERE HARMED</span></footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
