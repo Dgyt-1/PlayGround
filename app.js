@@ -58,12 +58,26 @@
     path();ctx.lineWidth=82;const track=ctx.createLinearGradient(0,160,0,550);track.addColorStop(0,'#dfc59a');track.addColorStop(.52,'#c9aa7e');track.addColorStop(1,'#ad8d65');ctx.strokeStyle=track;ctx.stroke();
     path();ctx.lineWidth=3;ctx.setLineDash([2,10]);ctx.strokeStyle='rgba(250,237,204,.76)';ctx.stroke();ctx.setLineDash([]);
     path();ctx.lineWidth=1;ctx.strokeStyle='rgba(255,255,255,.25)';ctx.translate(0,-33);ctx.stroke();ctx.restore();
+    // Perspective lip and timber posts make the rolling lane read as a raised 3D course.
+    ctx.save();ctx.lineCap='round';
+    for(let x=145;x<930;x+=105){
+      const y=hillY(x), laneWidth=46;
+      for(const side of [-1,1]){
+        const px=x+side*laneWidth*.78, py=y+side*laneWidth*.12;
+        ctx.fillStyle='rgba(55,72,54,.18)';ctx.beginPath();ctx.ellipse(px+4,py+13,11,4,.16,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#74563c';ctx.fillRect(px-3,py-17,6,20);
+        ctx.fillStyle='#b58b5c';ctx.fillRect(px-3,py-19,6,5);
+        ctx.fillStyle='#dcb56f';ctx.beginPath();ctx.arc(px,py-18,4,0,Math.PI*2);ctx.fill();
+      }
+    }
+    ctx.restore();
     // Stable, seeded-looking grass and stones outside the track.
     for(let i=0;i<62;i++){const x=(i*127+43)%1000,y=hillY(x)+63+(i%4)*28;if(Math.abs(y-hillY(x))<57)continue;ctx.strokeStyle=i%2?'#5c9658':'#b0cf7e';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-3,y-7);ctx.moveTo(x,y);ctx.lineTo(x+4,y-9);ctx.stroke();if(i%7===0){ctx.fillStyle='rgba(76,99,75,.38)';ctx.beginPath();ctx.ellipse(x+12,y+7,5,2, -.2,0,Math.PI*2);ctx.fill()}}
   }
   function drawCloud(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#f6f5e5';ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(0,10,20,0,Math.PI*2);ctx.arc(23,0,27,0,Math.PI*2);ctx.arc(52,12,19,0,Math.PI*2);ctx.arc(27,17,25,0,Math.PI*2);ctx.fill();ctx.restore()}
   function drawTarget(t){
-    ctx.save();ctx.translate(t.x,t.y);ctx.rotate(t.angle);const col=palette[t.type%palette.length];
+    const depth=.82+(t.x-610)/430*.22;
+    ctx.save();ctx.translate(t.x,t.y);ctx.rotate(t.angle);ctx.scale(depth,depth);const col=palette[t.type%palette.length];
     ctx.fillStyle='rgba(38,57,45,.24)';ctx.beginPath();ctx.ellipse(5,t.h*.52,t.w*.55,5,0,0,Math.PI*2);ctx.fill();
     if(t.type===1){ // lacquered tin can
       const g=ctx.createLinearGradient(-t.w/2,0,t.w/2,0);g.addColorStop(0,'#527d70');g.addColorStop(.2,col);g.addColorStop(.55,'#d7e3bb');g.addColorStop(.78,col);g.addColorStop(1,'#476b60');
@@ -88,7 +102,8 @@
     ctx.restore();
   }
   function drawBoulder(x,y,r,spin,alpha=1){
-    ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(spin);
+    const depth=.88+(x-100)/850*.26;
+    ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(spin);ctx.scale(depth,depth);
     ctx.fillStyle='rgba(36,51,48,.3)';ctx.beginPath();ctx.ellipse(6,r*.77,r*.98,r*.25,0,0,Math.PI*2);ctx.fill();
     const rock=()=>{ctx.beginPath();ctx.moveTo(-r*.85,-r*.15);ctx.lineTo(-r*.6,-r*.72);ctx.lineTo(-r*.13,-r);ctx.lineTo(r*.52,-r*.79);ctx.lineTo(r*.9,-r*.28);ctx.lineTo(r*.82,r*.48);ctx.lineTo(r*.3,r*.89);ctx.lineTo(-r*.45,r*.77);ctx.lineTo(-r*.9,r*.3);ctx.closePath()};
     const g=ctx.createRadialGradient(-r*.34,-r*.4,2,r*.08,r*.12,r*1.12);g.addColorStop(0,'#c4c9b8');g.addColorStop(.28,'#87958c');g.addColorStop(.68,'#596962');g.addColorStop(1,'#303f43');rock();ctx.fillStyle=g;ctx.fill();
