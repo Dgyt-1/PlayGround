@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111210">
+  <title>ASHEN OATH — A one-hit RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ashen Oath home"><span class="brand-mark">✳</span><span>ASHEN <b>OATH</b></span></a>
+      <div class="top-center"><span class="live-dot"></span> THE LAST VIGIL <i>·</i> ENDLESS TRIAL</div>
+      <button class="sound-button" id="sound-toggle" aria-label="Toggle sound"><span id="sound-icon">♫</span><span id="sound-label">SOUND ON</span></button>
+    </header>
+
+    <section class="game-layout">
+      <aside class="side-panel loadout-panel">
+        <div class="section-kicker">BEFORE THE BELL <span>01 / 03</span></div>
+        <h1>Choose your<br><em>last stand.</em></h1>
+        <p class="intro-copy">One strike is all it takes. Read the tell. Meet steel with steel.</p>
+
+        <div class="loadout-block">
+          <div class="field-heading">WEAPON <span class="field-note">YOUR RHYTHM</span></div>
+          <div class="choice-list" id="weapon-choices">
+            <button class="choice selected" data-weapon="longsword"><span class="choice-icon">⚔</span><span class="choice-text"><b>Wayfarer</b><small>Longsword · balanced</small></span><span class="choice-stat">◆◆◆◇</span></button>
+            <button class="choice" data-weapon="rapier"><span class="choice-icon">⟋</span><span class="choice-text"><b>Needle</b><small>Rapier · swift strikes</small></span><span class="choice-stat">◆◆◇◇</span></button>
+            <button class="choice" data-weapon="greatsword"><span class="choice-icon">◈</span><span class="choice-text"><b>Oathbreaker</b><small>Greatsword · heavy blows</small></span><span class="choice-stat">◆◆◆◆</span></button>
+          </div>
+        </div>
+
+        <div class="loadout-block gear-block">
+          <div class="field-heading">RELIC <span class="field-note">PARRY WINDOW</span></div>
+          <div class="relic-row" id="relic-choices">
+            <button class="relic selected" data-relic="thread" title="Woven Thread: generous parry window"><span>⌁</span><b>Woven Thread</b><small>+ parry time</small></button>
+            <button class="relic" data-relic="bell" title="Hollow Bell: longer enemy stagger"><span>◉</span><b>Hollow Bell</b><small>+ stagger</small></button>
+            <button class="relic" data-relic="ash" title="Ashen Heart: score bonus"><span>✳</span><b>Ashen Heart</b><small>+ score</small></button>
+          </div>
+        </div>
+
+        <div class="loadout-block difficulty-block">
+          <div class="field-heading">TRIAL <span class="field-note">NO SECOND CHANCES</span></div>
+          <div class="difficulty-switch" id="difficulty-choices">
+            <button class="selected" data-difficulty="pilgrim">PILGRIM</button>
+            <button data-difficulty="veteran">VETERAN</button>
+            <button data-difficulty="wraith">WRAITH</button>
+          </div>
+          <div class="difficulty-desc" id="difficulty-desc">A moment to read each foe. A fair first oath.</div>
+        </div>
+
+        <button class="begin-button" id="begin-run"><span>ENTER THE VIGIL</span><span>↗</span></button>
+        <div class="panel-foot"><span>☠ ONE HIT = THE END</span><span>RUN <b id="run-number">001</b></span></div>
+      </aside>
+
+      <section class="arena-column">
+        <div class="arena-topline"><div class="arena-name"><span class="sun-icon">☼</span><span id="arena-title">THE HOLLOW COURT</span><span class="arena-subtitle">— BENEATH THE CINDER MOON</span></div><div class="arena-coords">ASHFALL <span>·</span> 00:00</div></div>
+        <div class="arena-frame">
+          <canvas id="game" aria-label="Top-down action RPG arena"></canvas>
+          <div class="arena-vignette"></div>
+          <div class="game-status" id="game-status"><span class="status-dot"></span><span id="status-text">AWAITING THE BELL</span></div>
+          <div class="wave-chip" id="wave-chip"><span>WAVE</span><b id="wave-number">01</b></div>
+          <div class="center-message" id="center-message">
+            <div class="message-ornament">✳</div><div class="message-kicker">THE VIGIL IS YOURS</div>
+            <h2>Steel remembers<br>every hesitation.</h2>
+            <p>Move with <b>WASD</b> or <b>← ↑ ↓ →</b>. Strike with <b>click / J</b>.<br>Parry with <b>SPACE</b> at the flash.</p>
+            <button id="overlay-start">TAKE YOUR OATH <span>→</span></button>
+          </div>
+          <div class="death-overlay hidden" id="death-overlay"><div class="death-glyph">✳</div><div class="message-kicker">THE OATH IS BROKEN</div><h2 id="death-title">Ashes to ashes.</h2><p id="death-copy">A single strike. A final silence.</p><button id="retry-button">RISE AGAIN <span>↻</span></button></div>
+          <div class="victory-flash" id="victory-flash">PERFECT PARRY <span>+100</span></div>
+          <div class="touch-controls" id="touch-controls">
+            <div class="dpad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div>
+            <div class="touch-actions"><button id="touch-parry"><span>◉</span>PARRY</button><button id="touch-attack"><span>⚔</span>STRIKE</button></div>
+          </div>
+          <div class="controls-hint"><span><kbd>W A S D</kbd> MOVE</span><span><kbd>SPACE</kbd> PARRY</span><span><kbd>J</kbd> STRIKE</span></div>
+        </div>
+        <div class="arena-bottomline">
+          <div class="player-readout"><div class="avatar-mark">✳</div><div><b>THE UNWAVERING</b><small id="weapon-readout">WAYFARER LONGSWORD</small></div></div>
+          <div class="streak-readout"><span class="streak-label">PARRY STREAK</span><div class="streak-pips" id="streak-pips"><i></i><i></i><i></i><i></i><i></i></div><b id="streak-count">00</b></div>
+          <div class="score-readout"><span>SOULS CLAIMED</span><b id="score">0000</b></div>
+        </div>
+      </section>
+
+      <aside class="side-panel field-notes">
+        <div class="section-kicker">FIELD NOTES <span>✦</span></div>
+        <div class="enemy-card">
+          <div class="enemy-card-top"><span class="enemy-type" id="enemy-type">— ENCOUNTER —</span><span class="enemy-symbol" id="enemy-symbol">✷</span></div>
+          <h2 id="enemy-name">The court is<br><em>quiet.</em></h2>
+          <p id="enemy-description">Something stirs beyond the veil. When the bell tolls, stay light on your feet.</p>
+          <div class="enemy-divider"></div>
+          <div class="tell-label">READ THE TELL</div>
+          <div class="tell-row"><span class="tell-icon red">!</span><p><b>Crimson glow</b><small>An attack is coming. Face the foe.</small></p></div>
+          <div class="tell-row"><span class="tell-icon gold">◉</span><p><b>White flash</b><small>Tap parry now. The perfect beat.</small></p></div>
+          <div class="tell-row"><span class="tell-icon green">✦</span><p><b>Gold stagger</b><small>Strike while they're open.</small></p></div>
+        </div>
+        <div class="tip-card"><span class="tip-star">✦</span><div><b>FIELD TIP</b><p id="field-tip">A perfect parry interrupts any attack. Timing is everything.</p></div></div>
+        <div class="enemy-roster"><div class="field-heading">KNOWN FOES <span class="field-note">THREAT</span></div>
+          <div class="roster-row"><span class="roster-icon ember">♟</span><span><b>Cinder Wretch</b><small>Patient · melee</small></span><span class="threat">Ⅰ</span></div>
+          <div class="roster-row"><span class="roster-icon shade">♟</span><span><b>Gloam Stalker</b><small>Quick · flanker</small></span><span class="threat">Ⅱ</span></div>
+          <div class="roster-row"><span class="roster-icon knight">♜</span><span><b>Hollow Knight</b><small>Heavy · punishing</small></span><span class="threat">Ⅲ</span></div>
+        </div>
+        <div class="quote">“A blade is only as steady<br>as the hand that holds it.”</div>
+      </aside>
+    </section>
+    <footer class="footer"><span>ASHEN OATH <i>·</i> A TEST OF NERVE</span><span>MOVE FREELY · PARRY TRUE · LEAVE NO ASH</span><span>v1.0 <i>✳</i></span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
